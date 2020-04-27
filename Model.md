@@ -77,10 +77,10 @@ hyoo_api_mail
 			type text
 		confirmation
 			descr \Код подтверждения
-			text
+			type text
 		person
 			descr \Привязанный пользователь
-			link hyoo_api_person
+			type link hyoo_api_person
 
 hyoo_api_phone
 	desec \Номер телефона
