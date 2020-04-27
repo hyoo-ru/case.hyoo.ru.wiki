@@ -1,4 +1,4 @@
-```tree
+```lua
 hyoo_api_model
 	descr \Общие свойства всех моделей
 	inherit OTriggered
