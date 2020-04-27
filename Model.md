@@ -13,8 +13,8 @@ hyoo_api_model
 			type iso8601
 
 hyoo_api_entity
-	descr \Бизнес сущности, доступные извне
-	inherit hyoo_api_model
+	descr \Бизнес сущности, управляемые пользователем
+	inherit hyoo_api_entity
 	field
 		id
 			descr \Уникальный человекопонятный идентификатор
@@ -60,7 +60,7 @@ hyoo_api_person
 			type set hyoo_api_team
 
 hyoo_api_team
-	inherit hyoo_api_model
+	inherit hyoo_api_entity
 	desec \Группа пользователей
 	field
 		member
