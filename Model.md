@@ -1,31 +1,37 @@
 ```tree
 hyoo_api_model
-	descr \Общие свойства всех моделей
 	inherit OTriggered
-	field
-		created
-			descr \Время создания модели
-			example \2020-01-01T10:20:30.000Z
-			type iso8601
-		changed
-			descr \Время изменения модели
-			example \2020-01-02T10:20:30.000Z
-			type iso8601
 
 hyoo_api_entity
-	descr \Бизнес сущности, управляемые пользователем
-	inherit hyoo_api_entity
+	descr \Бизнес сущность
+	inherit hyoo_api_model
 	field
 		id
 			descr \Уникальный человекопонятный идентификатор
 			example \person=jin
 			key unique
 			type text
+			edit author
 		name
 			descr \Человекопонятное название
 			example \Автор данной спецификации
 			key lucene
 			type text
+			edit author
+		history
+			descr \Лог изменений сущности
+			type list record
+				who
+					descr \Автор изменения
+					type link hyoo_api_person
+				when
+					descr \Время изменения
+					example \2020-01-02T10:20:30.000Z
+					type iso8601
+				what
+					descr \Суть изменений в свободной форме
+					example \{ "name": "Pupkin" }
+					type json
 
 hyoo_api_person
 	descr \Живой пользователь сервиса
@@ -34,6 +40,7 @@ hyoo_api_person
 		avatar
 			descr \Ссылки на аватары
 			type list hyoo_api_image
+			edit author
 		mail
 			descr \Привязанные имейлы
 			type set hyoo_api_mail
@@ -61,11 +68,12 @@ hyoo_api_person
 
 hyoo_api_team
 	inherit hyoo_api_entity
-	desec \Группа пользователей
+	descr \Группа пользователей
 	field
 		member
 			descr \Пользователи, входящие в группу
 			type set hyoo_api_person
+			edit author
 
 hyoo_api_mail
 	descr \Электронная почта
@@ -83,7 +91,7 @@ hyoo_api_mail
 			type link hyoo_api_person
 
 hyoo_api_phone
-	desec \Номер телефона
+	descr \Номер телефона
 	inherit hyoo_api_model
 	field
 		value
@@ -99,7 +107,7 @@ hyoo_api_phone
 
 hyoo_api_social
 	inherit hyoo_api_model
-	desec \Информаця о пользователе, полученная из социальной сети
+	descr \Информаця о пользователе, полученная из социальной сети
 	field
 		identity
 			descr \
@@ -149,7 +157,7 @@ hyoo_api_social
 
 hyoo_api_token
 	inherit hyoo_api_model
-	desec \Аутентификационный токен
+	descr \Аутентификационный токен
 	field
 		value
 			descr \
@@ -173,7 +181,7 @@ hyoo_api_token
 
 hyoo_api_application
 	inherit hyoo_api_model
-	desec \Зарегистрированное клиентское приложение
+	descr \Зарегистрированное клиентское приложение
 	field
 		push_service
 			descr \
@@ -194,11 +202,12 @@ hyoo_api_application
 
 hyoo_api_message
 	inherit hyoo_api_model
-	desec \Сообщение одного пользователя другому
+	descr \Сообщение одного пользователя другому
 	field
 		value
 			descr \
 			type text
+			edit from
 		from
 			descr \
 			type link hyoo_api_person
@@ -208,34 +217,35 @@ hyoo_api_message
 
 hyoo_api_image
 	inherit hyoo_api_model
-	desec \Мета информация о фотографии
+	descr \Мета информация о фотографии
 	field
 		small
-			descr \
+			descr \Ссылка на превью картинки
 			type string
 		big
-			descr \
+			descr \Ссылка на большой размер картинки
+			type string
+		orig
+			descr \Ссылка на оригинал картинки
 			type string
 		width
-			descr \
+			descr \Оригинальная ширина картинки
 			type integer
 		height
-			descr \
+			descr \Оригинальная высота картинки
 			type integer
-		person
-			descr \
-			type link hyoo_api_model
 
 hyoo_api_notification
 	inherit hyoo_api_model
-	desec \Уведомление с гарантированной доставкой
+	descr \Уведомление с гарантированной доставкой
 	field
-		status
-			descr \
-			variant
-				\pending
-				\sent
-				\read
+		sent
+			descr \Было ли уведомление отослано
+			type boolean
+		read
+			descr \Было ли уведомление прочитано адресатом
+			type boolean
+			edit recipient
 		kind
 			descr \
 			type text
