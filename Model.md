@@ -83,9 +83,12 @@ hyoo_api_mail
 			descr \Адресс почты
 			key unique
 			type text
+			crypted system
 		confirmation
 			descr \Код подтверждения
 			type text
+			crypted
+			crypted system
 		person
 			descr \Привязанный пользователь
 			type link hyoo_api_person
@@ -98,9 +101,11 @@ hyoo_api_phone
 			descr \Значение номера
 			key unique
 			type text
+			crypted system
 		confirmation
 			descr \Код подтверждения
 			type text
+			crypted system
 		person
 			descr \Привязанный пользователь
 			type link hyoo_api_person
@@ -113,44 +118,57 @@ hyoo_api_social
 			descr \
 			key unique
 			type text
+			crypted system
 		profile
 			descr \
 			type uri
+			crypted system
 		phone
 			descr \
 			type text
+			crypted system
 		country
 			descr \
 			type text
+			crypted system
 		city
 			descr \
 			type text
+			crypted system
 		mail
 			descr \
 			type text
+			crypted system
 		provider
 			descr \
 			type text
+			crypted system
 		photo
 			descr \
 			type uri
+			crypted system
 		name_first
 			descr \
 			type text
+			crypted system
 		name_last
 			descr \
 			type text
+			crypted system
 		name_nick
 			descr \
 			type text
+			crypted system
 		birthday
 			descr \
 			type iso8601
+			crypted system
 		sex
 			descr \
 			type variant
 				\male
 				\female
+			crypted system
 		person
 			descr \
 			type link hyoo_api_person
@@ -163,6 +181,7 @@ hyoo_api_token
 			descr \
 			key unique
 			type string
+			crypted system
 		description
 			descr \
 			type string
@@ -193,41 +212,55 @@ hyoo_api_application
 		private_key
 			descr \
 			type text
+			crypted system
 		certificate
 			descr \
 			type text
+			crypted system
 		token
 			descr \
 			type set hyoo_api_token
 
-hyoo_api_message
-	inherit hyoo_api_model
-	descr \Сообщение одного пользователя другому
+hyoo_api_chat
+	inherit hyoo_api_entity
+	descr \Беседа нескольких пользователей
 	field
+		member
+			descr \Пользователи, участвующие в обсуждении
+			type set hyoo_api_person
+
+hyoo_api_message
+	inherit hyoo_api_entity
+	descr \Сообщение в беседе
+	field
+		chat
+			descr \Беседа в которой оставлено сообщение
+			type link hyoo_api_chat
 		value
-			descr \
+			descr \Тест сообщения
 			type text
 			edit from
-		from
-			descr \
-			type link hyoo_api_person
-		to
-			descr \
-			type link hyoo_api_person
+			crypto chat
 
 hyoo_api_image
 	inherit hyoo_api_model
 	descr \Мета информация о фотографии
 	field
+		container
+			descr \Ссылка на контейнер к которому прикреплена фотография
+			type link hyoo_api_entity
 		small
 			descr \Ссылка на превью картинки
 			type string
+			crypto container
 		big
 			descr \Ссылка на большой размер картинки
 			type string
+			crypto container
 		orig
 			descr \Ссылка на оригинал картинки
 			type string
+			crypto container
 		width
 			descr \Оригинальная ширина картинки
 			type integer
