@@ -10,10 +10,10 @@
 				attribute *
 					tt *
 						name * ru \Название
-						type \text
+						type \l10n
 					aa *
 						name * ru \Адрес
-						type \text
+						type \l10n
 			mmm *
 				name * ru \Митап
 				color \red
@@ -30,7 +30,7 @@
 				attribute *
 					ee *
 						name * ru \Имя
-						type \text
+						type \l10n
 					ii *
 						name * ru \Почта
 						type \text
@@ -40,10 +40,10 @@
 				attribute *
 					tt *
 						name * ru \Название
-						type \text
+						type \l10n
 					dd *
 						name * ru \Описание
-						type \text
+						type \l10n
 					uu *
 						name * ru \Длительность
 						type \duration
@@ -76,44 +76,44 @@
 # Пример сущностей PiterJS
 
 ```tree
-	ppp *
-		oooo *
-			attribute *
-				tt * ru \Онлайн
-				dd * ru \До конца эпидемии встречаемся онлайн
-			relation *
-				111 / \ssss
-	mmm *
-		ssss *
-			attribute *
-				nn * ru \#66
-				rr * ru \https://youtube.com/piterjs
-			relation *
-				111 / \oooo
-				222 /
-					\cccc
-					\yyyy
-					\dddd
-	sss *
-		cccc *
-			attribute *
-				tt * ru \Как победить копипасту?
-				dd * ru \Расскажу о своём ноу-хау.
-				uu \PT40m
-			relation *
-				222 / \ssss
-		yyyy *
-			attribute *
-				tt * ru \Слепое программирование
-				dd * ru \Настоящее кунг-фу программирования.
-				uu \PT30m
-			relation *
-				222 / \ssss
-		dddd *
-			attribute *
-				tt * ru \Зависимость о программирования
-				dd * ru \Обмениваемся опытом слезания с кодинга.
-				uu \PT60m
-			relation *
-				222 / \ssss
+		ppp *
+			oooo *
+				attribute *
+					tt * ru \Онлайн
+					dd * ru \До конца эпидемии встречаемся онлайн
+				relation *
+					111 / \ssss
+		mmm *
+			ssss *
+				attribute *
+					nn \#66
+					rr \https://youtube.com/piterjs
+				relation *
+					111 / \oooo
+					222 /
+						\cccc
+						\yyyy
+						\dddd
+		sss *
+			cccc *
+				attribute *
+					tt * ru \Как победить копипасту?
+					dd * ru \Расскажу о своём ноу-хау.
+					uu \PT40m
+				relation *
+					222 / \ssss
+			yyyy *
+				attribute *
+					tt * ru \Слепое программирование
+					dd * ru \Настоящее кунг-фу программирования.
+					uu \PT30m
+				relation *
+					222 / \ssss
+			dddd *
+				attribute *
+					tt * ru \Зависимость о программирования
+					dd * ru \Обмениваемся опытом слезания с кодинга.
+					uu \PT60m
+				relation *
+					222 / \ssss
 ```
