@@ -102,14 +102,14 @@
 				uu \PT40m
 			relation *
 				222 / \ssss
-		yyyy
+		yyyy *
 			attribute *
 				tt * ru \Слепое программирование
 				dd * ru \Настоящее кунг-фу программирования.
 				uu \PT30m
 			relation *
 				222 / \ssss
-		dddd
+		dddd *
 			attribute *
 				tt * ru \Зависимость о программирования
 				dd * ru \Обмениваемся опытом слезания с кодинга.
