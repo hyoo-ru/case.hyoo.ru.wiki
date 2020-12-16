@@ -47,7 +47,7 @@ false
 ### Набор ссылок
 
 ```
-[ "foo", "bar" ]
+[ "FOO", "BAR" ]
 ```
 
 # Формат патчей
@@ -63,5 +63,14 @@ false
     time: 12345, // timstamp
     prev: 10,
     next: 11,
+}
+```
+
+```
+{
+    path: [ "ABC", "ghi" ], // entity-prop
+    time: 12345, // timstamp
+    prev: [ "DEF", "JKL" ],
+    next: [ "DEF", "JKL", "MNO" ],
 }
 ```
