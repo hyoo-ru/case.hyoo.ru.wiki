@@ -7,13 +7,13 @@
 
 # Формат данных узла с разными типами свойств
 
-```
+```js
 {
-	"a": true,
-	"b": 777,
-	"c": "text",
-	"d": { "en": "Localized text", ... },
-	"e": [ "DEF", "GHI", ... ],
+	"a": true, // boolean
+	"b": 777, // number
+	"c": "text", // string
+	"d": { "en": "Localized text", ... }, // localizad string
+	"e": [ "DEF", "GHI", ... ], // links
 	...
 }
 ```
