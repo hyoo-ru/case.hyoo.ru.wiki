@@ -20,23 +20,50 @@
 
 ### Булево
 
-`true` / `false`
+```
+{
+    bool: false,
+    time: 1234,
+}
+```
 
 ### Число
 
-`1` / `1.2` / `NaN` / `Infinity`
+```
+{
+    numb: 123,
+    time: 1234,
+}
+```
 
 ### Строка
 
-`"fobar"`
+```
+{
+    text: "foobar",
+    time: 1234,
+}
+```
 
 ### Локализованная строка
 
-`{ "en":  "blah-blah", "ru": "бла-бла" }`
+```
+{
+    en: {
+        text: "foobar",
+        time: 1234,
+    }
+}
+```
 
 ### Набор ссылок
 
-`[ "foo", "bar" ]`
+```
+{
+    link: [ "foo", "bar" ],
+    time: 1234,
+}
+```
 
 # Формат патчей
 
@@ -47,11 +74,9 @@
 
 ```
 {
-    id: "ABC",
-    prop: "def",
-    time: 12345,
+    path: [ "ABC", "def", "ru" ], // entity-prop-lang
+    time: 12345, // timstamp
     prev: 10,
     next: 11,
 }
 ```
-
