@@ -16,29 +16,35 @@
 - Между двумя узлами может быть не более одной связи.
 - Идентификаторы в свойстве могут быть переупорядочены.
 
+```ts
+type Primitive = boolean | number | string
+type Value = Primitive | Record< string, string > | string[]
+type Node = Record< string, Value > // property:value
+```
+
 ## Типы данных
 
 ### Булево
 
-```
+```ts
 false
 ```
 
 ### Число
 
-```
+```ts
 123
 ```
 
 ### Строка
 
-```
+```ts
 "foobar"
 ```
 
 ### Локализованная строка
 
-```
+```ts
 {
     en: "foobar"
 }
@@ -46,7 +52,7 @@ false
 
 ### Набор ссылок
 
-```
+```ts
 [ "FOO", "BAR" ]
 ```
 
@@ -57,46 +63,152 @@ false
 - Порядок наложения патчей важен. Серия патчей откатывается в обратном порядке.
 - Каждый патч содержит время его внесения пользователем.
 
+```ts
+type Change = Primitive | Record< string, number >
+
+type Patch = {
+    path: string[]
+    time: number
+    prev: Change
+    next: Change
+}
+```
+
 ## Изменение примитивного значения
 
-```
+```ts
 {
     path: [ "ABC", "def", "ru" ], // entity-prop-lang
-    time: 12345, // timstamp
-    prev: 10,
-    next: 11,
+    time: 2, // logic time
+    prev: 666,
+    next: 777,
 }
 ```
 
 ## Добавление ссылки
 
-```
+```ts
 {
     path: [ "ABC", "ghi" ], // entity-prop
-    time: 54321, // timstamp
+    time: 2, // logic time
     prev: {},
-    next: { DEF: 12345, JKL: 12345, MNO: 54321 },
+    next: { DEF: 1, JKL: 1, MNO: 2 },
 }
 ```
 
 ## Удаление ссылки
 
-```
+```ts
 {
     path: [ "ABC", "ghi" ], // entity-prop
-    time: 54321, // timstamp
-    prev: { DEF: 12345, JKL: 12345, MNO: 54321 },
+    time: 2, // logic time
+    prev: { DEF: 1, JKL: 1, MNO: 1 },
     next: {},
 }
 ```
 
 ## Измерение положения ссылки
 
-```
+```ts
 {
     path: [ "ABC", "ghi" ], // entity-prop
-    time: 12345, // timstamp
-    prev: { DEF: 12345, JKL: 12345, MNO: 12345 },
-    next: { DEF: 12345, MNO: 54321 },
+    time: 2, // logic time
+    prev: { DEF: 1, JKL: 1, MNO: 1 },
+    next: { DEF: 1, MNO: 2 },
 }
+```
+
+# Транзакции
+
+Это группа патчей, применяемая всегда атомарно.
+
+```ts
+type Transaction = Patch[]
+```
+
+```ts
+[
+    {
+        path: [ "ABC", "ghi" ],
+        time: 2,
+        prev: {},
+        next: { DEF: 2 },
+    },
+    {
+        path: [ "DEF", "jkl" ],
+        time: 2,
+        prev: {},
+        next: { ABC: 2 },
+    },
+}
+```
+
+# REST API
+
+## Получение всех данных узла по идентификатору
+
+```
+GET /ABC
+
+< Node
+```
+
+## Получение данных узла по пути к значению
+
+```
+GET /ABC/ghi/ru
+< Value
+```
+
+## Обновление данных узлов и получение их актуальных состояний
+
+```
+PATCH /
+> Transaction
+< Transaction
+```
+
+# WebSocket API
+
+## Формат сообщений
+
+```
+type Message = ( Patch | Request )[]
+
+type Request = {
+    path: string[],
+    time: number,
+}
+```
+
+## Запрос данных узлов по путям и подписка на их обновления
+
+```ts
+[
+    {
+        path: [ "ABC", "ghi", "ru" ],
+        time: 1,
+    },
+    {
+        path: [ "ABC", "jkl" ],
+        time: 0, // force response
+    },
+]
+```
+
+Подписка действует лишь в рамках соединения до его разрыва. После реконнекта клиент должен запросить данные всех интересных ему узлов повторно. Данные в ответ присылаются только если они более свежие, чем указанное время в запросе.
+
+## Нотификация об изменении состоянии узла
+
+Присылается в виде транзакции в ответ на запрос клиента (присылается null, если данных ещё нет, а время в запросе - нулевое), так и при изменении данных.
+
+```ts
+[
+    {
+        path: [ "ABC", "ghi" ],
+        time: 2,
+        prev: { DEF: 1, JKL: 1, MNO: 1 },
+        next: { DEF: 1, MNO: 2 },
+    },
+]
 ```
