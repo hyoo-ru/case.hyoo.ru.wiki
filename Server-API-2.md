@@ -147,7 +147,7 @@ type Transaction = Patch[]
 
 ## Получение всех данных узла по идентификатору
 
-```
+```ts
 GET /ABC
 
 < Node
@@ -155,14 +155,14 @@ GET /ABC
 
 ## Получение данных узла по пути к значению
 
-```
+```ts
 GET /ABC/ghi/ru
 < Value
 ```
 
 ## Обновление данных узлов и получение их актуальных состояний
 
-```
+```ts
 PATCH /
 > Transaction
 < Transaction
@@ -172,7 +172,7 @@ PATCH /
 
 ## Формат сообщений
 
-```
+```ts
 type Message = ( Patch | Request )[]
 
 type Request = {
