@@ -73,9 +73,9 @@ false
 ```
 {
     path: [ "ABC", "ghi" ], // entity-prop
-    time: 12345, // timstamp
-    prev: [],
-    next: [ "DEF:12345", "JKL:12345", "MNO:54321" ],
+    time: 54321, // timstamp
+    prev: {},
+    next: { DEF: 12345, JKL: 12345, MNO: 54321 },
 }
 ```
 
@@ -84,9 +84,9 @@ false
 ```
 {
     path: [ "ABC", "ghi" ], // entity-prop
-    time: 12345, // timstamp
-    prev: [ "DEF:12345", "JKL:12345", "MNO:54321" ],
-    next: [],
+    time: 54321, // timstamp
+    prev: { DEF: 12345, JKL: 12345, MNO: 54321 },
+    next: {},
 }
 ```
 
@@ -96,7 +96,7 @@ false
 {
     path: [ "ABC", "ghi" ], // entity-prop
     time: 12345, // timstamp
-    prev: [ "DEF:12345", "JKL:12345", "MNO:54321" ],
-    next: [ "DEF:12345", "MNO:54321" ],
+    prev: { DEF: 12345, JKL: 12345, MNO: 12345 },
+    next: { DEF: 12345, MNO: 54321 },
 }
 ```
