@@ -57,6 +57,8 @@ false
 - Порядок наложения патчей важен. Серия патчей откатывается в обратном порядке.
 - Каждый патч содержит время его внесения пользователем.
 
+## Set Primitive Value
+
 ```
 {
     path: [ "ABC", "def", "ru" ], // entity-prop-lang
@@ -66,11 +68,35 @@ false
 }
 ```
 
+## Add Link
+
 ```
 {
     path: [ "ABC", "ghi" ], // entity-prop
     time: 12345, // timstamp
-    prev: [ "DEF", "JKL" ],
-    next: [ "DEF", "JKL", "MNO" ],
+    prev: [],
+    next: [ "DEF:12345", "JKL:12345", "MNO:54321" ],
+}
+```
+
+## Remove Link
+
+```
+{
+    path: [ "ABC", "ghi" ], // entity-prop
+    time: 12345, // timstamp
+    prev: [ "DEF:12345", "JKL:12345", "MNO:54321" ],
+    next: [],
+}
+```
+
+## Reorder Link
+
+```
+{
+    path: [ "ABC", "ghi" ], // entity-prop
+    time: 12345, // timstamp
+    prev: [ "DEF:12345", "JKL:12345", "MNO:54321" ],
+    next: [ "DEF:12345", "MNO:54321" ],
 }
 ```
